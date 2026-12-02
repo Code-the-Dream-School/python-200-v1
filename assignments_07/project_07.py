@@ -125,8 +125,8 @@ def compute_correlation(col1: str, col2: str) -> dict:
     return{
         "col1": col1,
         "col2": col2,
-        "Pearson_r": round(float(r), 4),
-        "p-value": round(float(p_value), 4)
+        "pearson_r": round(float(r), 4),
+        "p_value": round(float(p_value), 4)
         }
 
 #Tool 4: get_top_n_countries
@@ -157,7 +157,8 @@ def get_top_n_countries(column: str, year: int, n: int = 5) -> dict:
 
     
     filter_df = df.loc[df["year"]==year, ["country", column]].sort_values(by=column, ascending=False)
-    return filter_df.head(5).to_dict(orient='records')
+    return filter_df.head(n).to_dict(orient='records')
+
 result3 = get_top_n_countries('happiness_score', 2020)
 print(result3)
 
